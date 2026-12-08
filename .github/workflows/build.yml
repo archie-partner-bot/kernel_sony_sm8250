@@ -26,6 +26,10 @@ jobs:
     - uses: actions/checkout@v4
     - name: Make output dir
       run: mkdir -pv /tmp/results
+    - name: Create upstream tag for releng-build-package
+      run: |
+        orig_tag=$(head -n 1 debian/changelog | awk '{ print $2 }' | cut -d- -f1 | sed 's/(//' | cut -d: -f2-)
+        git tag -f "upstream/$orig_tag" HEAD
     - name: Build packages in the container
       run: |
         docker run \
